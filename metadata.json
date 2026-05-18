@@ -1,0 +1,6 @@
+{
+  "name": "SereneCRM",
+  "description": "A polished and efficient CRM for modern sales teams, featuring leads management, task scheduling, and performance dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

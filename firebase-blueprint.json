@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "lead": {
+      "title": "Lead",
+      "description": "A potential customer or opportunity.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the lead contact." },
+        "company": { "type": "string", "description": "Company name associated with the lead." },
+        "value": { "type": "number", "description": "Estimated deal value." },
+        "status": { "type": "string", "enum": ["Novo Lead", "Qualificado", "Negociação", "Ganhos", "Perdidos", "Atenção"], "description": "Current status in the sales funnel." },
+        "priority": { "type": "string", "enum": ["Baixa", "Média", "Alta"], "description": "Urgency level." },
+        "ownerId": { "type": "string", "description": "UID of the user who owns this lead." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." },
+        "lastInteraction": { "type": "string", "format": "date-time", "description": "Timestamp of the last contact." }
+      },
+      "required": ["name", "ownerId", "status", "createdAt"]
+    },
+    "client": {
+      "title": "Client",
+      "description": "A converted customer with active or past business.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the client contact." },
+        "company": { "type": "string", "description": "Company name." },
+        "email": { "type": "string", "format": "email", "description": "Primary contact email." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "status": { "type": "string", "description": "Active, Retention, etc." },
+        "totalValue": { "type": "number", "description": "Lifetime value or current contract value." },
+        "ownerId": { "type": "string", "description": "UID of the user who owns this client." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." }
+      },
+      "required": ["name", "email", "ownerId", "createdAt"]
+    },
+    "task": {
+      "title": "Task",
+      "description": "An activity or appointment scheduled with a lead or client.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Short description of the task." },
+        "type": { "type": "string", "enum": ["Call", "Reunião", "E-mail", "Visita"], "description": "Nature of the activity." },
+        "dueDate": { "type": "string", "format": "date-time", "description": "Scheduled time for the task." },
+        "status": { "type": "string", "enum": ["Pendente", "Concluído"], "description": "Completion state." },
+        "priority": { "type": "string", "enum": ["Baixa", "Média", "Alta"], "description": "Urgency level." },
+        "description": { "type": "string", "description": "Detailed notes about the task." },
+        "ownerId": { "type": "string", "description": "UID of the task creator." },
+        "relatedId": { "type": "string", "description": "ID of the related lead or client." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." }
+      },
+      "required": ["title", "type", "dueDate", "status", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "lead",
+      "description": "Collection of sales leads."
+    },
+    "/clients/{clientId}": {
+      "schema": "client",
+      "description": "Collection of established clients."
+    },
+    "/tasks/{taskId}": {
+      "schema": "task",
+      "description": "Collection of tasks and appointments."
+    }
+  }
+}
